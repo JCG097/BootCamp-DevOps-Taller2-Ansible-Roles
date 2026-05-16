@@ -87,4 +87,4 @@ Actualizar CSS:
 ## Tecnologías
 
 ![AWS](https://img.shields.io/badge/AWS-EC2%20%7C%20VPC-FF9900?logo=amazonaws&logoColor=white)
-![Ansible](https://img.shields.io/badge/Ansible-2.20.5-E
+![Ansible](https://img.shields.io/badge/Ansible-2.20.5-E)
