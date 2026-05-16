@@ -1,0 +1,13 @@
+---
+- name: Configurar servidor web
+  hosts: webservers
+  become: true
+  roles:
+    - webserver
+
+- name: Actualizar CSS si se solicita
+  hosts: webservers
+  become: true
+  roles:
+    - role: update_css
+      when: update_type is defined and update_type == "full_update"

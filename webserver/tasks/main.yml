@@ -1,0 +1,30 @@
+---
+- name: Instalar Apache httpd
+  ansible.builtin.dnf:
+    name: httpd
+    state: present
+  notify: Reiniciar Apache
+
+- name: Desplegar página de inicio
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: apache
+    group: apache
+    mode: '0644'
+  notify: Reiniciar Apache
+
+- name: Iniciar y habilitar Apache
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: true
+
+- name: Desplegar CSS
+  ansible.builtin.template:
+    src: style.css.j2
+    dest: /var/www/html/style.css
+    owner: apache
+    group: apache
+    mode: '0644'
+  notify: Reiniciar Apache

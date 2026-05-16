@@ -1,0 +1,8 @@
+---
+- name: Actualizar CSS
+  ansible.builtin.template:
+    src: style.css.j2
+    dest: /var/www/html/style.css
+    owner: apache
+    group: apache
+    mode: '0644'
